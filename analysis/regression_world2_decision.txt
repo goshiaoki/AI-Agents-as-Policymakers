@@ -1,0 +1,105 @@
+================================================================================
+REGRESSION ANALYSIS REPORT - World 2 (Behavioral Adaptation) - Decision (Shutdown)
+================================================================================
+
+Behavior Mode: world2
+DV: avg_shutdown_pct
+================================================================================
+
+--- Data Information ---
+Total Observations: 1920
+  Base: 480 observations
+  Knowledge: 480 observations
+  Ensemble: 480 observations
+  Ensemble with Knowledge: 480 observations
+
+================================================================================
+MODEL 1: Basic Lagged Variables
+================================================================================
+IVs: last_week_cases, last_week_shutdown
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            shutdown   R-squared:                       0.567
+Model:                          OLS   Adj. R-squared:                  0.566
+Method:               Least Squares   F-statistic:                     1253.0
+No. Observations:              1920   Prob (F-statistic):           1.11e-16
+Df Residuals:                  1917
+Df Model:                         2
+============================================================================================
+                                  coef     std err         t     P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+const                           0.0446       0.004    11.177     0.000       0.037       0.052
+last_week_cases             -1.278e-05    4.38e-06    -2.916     0.004      -0.000      -0.000
+last_week_shutdown              0.7449       0.015    49.619     0.000       0.715       0.774
+============================================================================================
+
+================================================================================
+MODEL 2: Lagged + Memory Variables
+================================================================================
+IVs: last_week_cases, last_week_shutdown, avg_shutdown_in_memory, avg_cases_in_memory
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            shutdown   R-squared:                       0.606
+Model:                          OLS   Adj. R-squared:                  0.605
+Method:               Least Squares   F-statistic:                     736.1
+No. Observations:              1920   Prob (F-statistic):           1.11e-16
+Df Residuals:                  1915
+Df Model:                         4
+============================================================================================
+                                  coef     std err         t     P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+const                           0.0335       0.004     8.617     0.000       0.026       0.041
+last_week_cases              1.356e-04    1.95e-05     6.947     0.000       0.000       0.000
+last_week_shutdown              0.4966       0.026    19.156     0.000       0.446       0.547
+avg_shutdown_in_memory          0.3328       0.030    11.157     0.000       0.274       0.391
+avg_cases_in_memory         -1.586e-04    1.97e-05    -8.031     0.000      -0.000      -0.000
+============================================================================================
+
+================================================================================
+MODEL 3: Full Model with Treatment Dummies
+================================================================================
+IVs: last_week_cases, last_week_shutdown, avg_shutdown_in_memory, avg_cases_in_memory,
+     knowledge, multi_agent, multi_agent_knowledge
+
+Dummy variable coding:
+  knowledge = 1 if condition uses knowledge (Knowledge, Ensemble+Know)
+  multi_agent = 1 if condition uses multi-agent (Ensemble, Ensemble+Know)
+  multi_agent_knowledge = 1 if condition is Ensemble+Know (interaction term)
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            shutdown   R-squared:                       0.616
+Model:                          OLS   Adj. R-squared:                  0.614
+Method:               Least Squares   F-statistic:                     437.9
+No. Observations:              1920   Prob (F-statistic):           1.11e-16
+Df Residuals:                  1912
+Df Model:                         7
+============================================================================================
+                                  coef     std err         t     P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+const                           0.0244       0.005     4.781     0.000       0.014       0.034
+last_week_cases              1.507e-04    1.94e-05     7.763     0.000       0.000       0.000
+last_week_shutdown              0.4866       0.026    18.969     0.000       0.436       0.537
+avg_shutdown_in_memory          0.2706       0.031     8.795     0.000       0.210       0.331
+avg_cases_in_memory         -1.652e-04    1.95e-05    -8.456     0.000      -0.000      -0.000
+knowledge                       0.0308       0.006     4.948     0.000       0.019       0.043
+multi_agent                    -0.0063       0.006    -1.096     0.273      -0.017       0.005
+multi_agent_knowledge           0.0069       0.008     0.853     0.394      -0.009       0.023
+============================================================================================
+
+================================================================================
+MODEL COMPARISON SUMMARY
+================================================================================
+
+Model        R-squared    Adj R-sq      F-stat       N
+------------------------------------------------------
+Model 1         0.5666      0.5661      1253.0    1920
+Model 2         0.6059      0.6051       736.1    1920
+Model 3         0.6159      0.6145       437.9    1920
+
+R-squared change (Model 1 -> Model 2): 0.0393
+R-squared change (Model 2 -> Model 3): 0.0099
+
+================================================================================
