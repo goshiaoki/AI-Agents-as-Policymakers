@@ -186,13 +186,21 @@ This research is partially funded by the US National Science Foundation, Divisio
 
 ## Citation
 
+If you use this code or framework in your research, please cite:
+
 ```bibtex
-@article{aoki2026ai,
+@misc{aoki2026ai,
   title={AI Agents as Policymakers in Simulated Epidemics},
-  author={Aoki, Goshi and Ghaffarzadegan, Navid},
-  year={2026}
+  author={Goshi Aoki and Navid Ghaffarzadegan},
+  year={2026},
+  eprint={2601.04245},
+  archivePrefix={arXiv},
+  primaryClass={cs.MA},
+  url={https://arxiv.org/abs/2601.04245}
 }
 ```
+
+**Paper**: [arXiv:2601.04245](https://arxiv.org/abs/2601.04245)
 
 ## License
 
