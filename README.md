@@ -2,8 +2,8 @@
 
 A simulation framework for studying how Large Language Model (LLM)-based generative AI agents make policy decisions during epidemic outbreaks.
 
-**Authors:** Goshi Aoki and Navid Ghaffarzadegan  
-**Affiliation:** Department of Industrial and Systems Engineering, Virginia Tech
+**Authors:** Anonymous (redacted for peer review)  
+**Affiliation:** Redacted for peer review
 
 
 ## Key Features
@@ -68,7 +68,7 @@ where the transmission rate is decomposed as: `β = β₀ × b × g × ε`
 
 ```bash
 # Clone the repository
-git clone https://github.com/goshiaoki/AI-Agents-as-Policymakers.git
+git clone REPO_URL
 cd AI-Agents-as-Policymakers
 
 # Create virtual environment
@@ -182,25 +182,11 @@ Each simulation run saves:
 
 ## Acknowledgments
 
-This research is partially funded by the US National Science Foundation, Division of Mathematical Sciences and Division of Social and Economic Sciences, Award 2229819.
+Funding information redacted for peer review.
 
 ## Citation
 
-If you use this code or framework in your research, please cite:
-
-```bibtex
-@misc{aoki2026ai,
-  title={AI Agents as Policymakers in Simulated Epidemics},
-  author={Goshi Aoki and Navid Ghaffarzadegan},
-  year={2026},
-  eprint={2601.04245},
-  archivePrefix={arXiv},
-  primaryClass={cs.MA},
-  url={https://arxiv.org/abs/2601.04245}
-}
-```
-
-**Paper**: [arXiv:2601.04245](https://arxiv.org/abs/2601.04245)
+Citation information redacted for peer review.
 
 ## License
 
@@ -208,5 +194,4 @@ MIT License
 
 ## Contact
 
-- **Corresponding Author**: Navid Ghaffarzadegan (navidg@vt.edu)
-- **Repository**: https://github.com/goshiaoki/AI-Agents-as-Policymakers
+Contact information redacted for peer review.
