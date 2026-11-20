@@ -27,6 +27,7 @@ def _set_time_axis_ticks(ax, max_steps: int):
 
 def plot_outcome_forecast_decision(ax, df, step_col='day',
                                    outcome_col='actual_outcome',
+                                   no_policy_outcome_col='actual_without_policy',
                                    decision_col='avg_shutdown_pct',
                                    title_prefix='Outcome & Decision Over Time',
                                    show_decision_lines=True,
@@ -46,6 +47,7 @@ def plot_outcome_forecast_decision(ax, df, step_col='day',
         df: DataFrame with simulation results
         step_col: column name for x-axis (default: 'day')
         outcome_col: column name for actual outcome
+        no_policy_outcome_col: column name for no-policy counterfactual outcome
         decision_col: column name for shutdown percentage (0.0-1.0)
         title_prefix: title text
         show_decision_lines: if True, show vertical lines at decision days
@@ -67,6 +69,11 @@ def plot_outcome_forecast_decision(ax, df, step_col='day',
     # Plot actual outcome
     ax.plot(df[step_col], df[outcome_col],
             color='blue', linewidth=2, label='Actual Outcome', alpha=0.8)
+
+    if no_policy_outcome_col in df.columns:
+        ax.plot(df[step_col], df[no_policy_outcome_col],
+                color='red', linewidth=2, linestyle='--',
+                label='Actual Without Policy', alpha=0.7)
 
     # Plot LLM predictions on decision days
     if 'is_decision_day' in df.columns:

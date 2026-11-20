@@ -1,0 +1,1902 @@
+day,is_decision_day,llm_prediction_with_policy,llm_prediction_without_policy,actual_outcome,predicted_effect,actual_with_policy_week,actual_without_policy_week,actual_effect_week,effect_gap_week,effect_gap_week_norm,avg_shutdown_pct,beta_eff,reasoning,memory,prompt_used
+1,True,,,11.858046832918731,,,,,,,0.0,0.2,Default: No decision before Week 6,,
+2,False,,,14.759407555826787,,,,,,,0.0,0.2,,,
+3,False,,,13.84114983000612,,,,,,,0.0,0.2,,,
+4,False,,,14.662603751071877,,,,,,,0.0,0.2,,,
+5,False,,,14.64708081066398,,,,,,,0.0,0.2,,,
+6,False,,,14.446104978946966,,,,,,,0.0,0.2,,,
+7,False,,,14.856504878443689,,,,,,,0.0,0.2,,,
+8,True,,,16.125261726327423,,,,,,,0.0,0.2,Default: No decision before Week 6,,
+9,False,,,17.540952437024885,,,,,,,0.0,0.2,,,
+10,False,,,19.658360380331082,,,,,,,0.0,0.2,,,
+11,False,,,20.868486198816406,,,,,,,0.0,0.2,,,
+12,False,,,23.79618706649373,,,,,,,0.0,0.2,,,
+13,False,,,23.278618022239,,,,,,,0.0,0.2,,,
+14,False,,,27.934390461740882,,,,,,,0.0,0.2,,,
+15,True,,,25.74537928028001,,,,,,,0.0,0.2,Default: No decision before Week 6,,
+16,False,,,29.379184146419338,,,,,,,0.0,0.2,,,
+17,False,,,30.616943251974835,,,,,,,0.0,0.2,,,
+18,False,,,33.300233637181876,,,,,,,0.0,0.2,,,
+19,False,,,31.98843152637921,,,,,,,0.0,0.2,,,
+20,False,,,31.827494240386013,,,,,,,0.0,0.2,,,
+21,False,,,38.25308002202874,,,,,,,0.0,0.2,,,
+22,True,,,45.93640343297385,,,,,,,0.0,0.2,Default: No decision before Week 6,,
+23,False,,,45.39585939287547,,,,,,,0.0,0.2,,,
+24,False,,,50.43884534329292,,,,,,,0.0,0.2,,,
+25,False,,,57.99255501291189,,,,,,,0.0,0.2,,,
+26,False,,,65.73416891904851,,,,,,,0.0,0.2,,,
+27,False,,,60.563954891561906,,,,,,,0.0,0.2,,,
+28,False,,,56.34888338244509,,,,,,,0.0,0.2,,,
+29,True,,,55.80736901525984,,,,,,,0.0,0.2,Default: No decision before Week 6,,
+30,False,,,69.03839315102752,,,,,,,0.0,0.2,,,
+31,False,,,65.48354543047941,,,,,,,0.0,0.2,,,
+32,False,,,69.90325117130784,,,,,,,0.0,0.2,,,
+33,False,,,85.93811519361596,,,,,,,0.0,0.2,,,
+34,False,,,90.78903562818195,,,,,,,0.0,0.2,,,
+35,False,,,100.20471324903231,,,,,,,0.0,0.2,,,
+36,True,108.0,108.0,99.67881503307136,0.0,118.74096028875248,118.74096028875248,0.0,0.0,0.0,0.0,0.2,"Using Week5 official data (77 cases) and the recent escalation from Week4 to Week5 (+31), Week6 without policy would be around 108 cases. The default stance is to keep the city open unless the data clearly justify restrictions; 108 is still far below capacity concerns, so I’ll keep shutdown at 0% and monitor closely.","You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 3, the number of cases was 26 and your shutdown level was 0%. | - On Week 4, the number of cases was 46 and your shutdown level was 0%. | - On Week 5, the number of cases was 56 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 6. You must decide the shutdown level for Week 6.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 5, the number of cases was 77. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 3, the number of cases was 26 and your shutdown level was 0%.
+- On Week 4, the number of cases was 46 and your shutdown level was 0%.
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 6 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 6?
+Predict cases with your new policy: How many cases do you expect for Week 6 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+37,False,,,111.18838799320946,,,,,,,0.0,0.2,,,
+38,False,,,127.0427969626667,,,,,,,0.0,0.2,,,
+39,False,,,115.81762764799973,,,,,,,0.0,0.2,,,
+40,False,,,133.3604910832555,,,,,,,0.0,0.2,,,
+41,False,,,158.82971194337424,,,,,,,0.0,0.2,,,
+42,False,,,173.6439562297422,,,,,,,0.0,0.2,,,
+43,True,179.0,224.0,163.8937828461779,45.0,173.78304396752978,196.3977626158913,22.61471864836153,22.38528135163847,0.11397930940495953,0.2,0.168,"Week7 is expected to rise from Week6's 131 cases with a weekly growth factor of ~1.71, giving about 224 cases if unmitigated. A 20% shutdown would reduce transmission enough to bring Week7 down to roughly 179 cases, aligning health protection with economic openness.","You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 3, the number of cases was 26 and your shutdown level was 0%. | - On Week 4, the number of cases was 46 and your shutdown level was 0%. | - On Week 6, the number of cases was 100 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 7. You must decide the shutdown level for Week 7.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 6, the number of cases was 131. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 3, the number of cases was 26 and your shutdown level was 0%.
+- On Week 4, the number of cases was 46 and your shutdown level was 0%.
+- On Week 6, the number of cases was 100 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 7 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 7?
+Predict cases with your new policy: How many cases do you expect for Week 7 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+44,False,,,151.9942282576227,,,,,,,0.2,0.168,,,
+45,False,,,139.30400444849656,,,,,,,0.2,0.168,,,
+46,False,,,157.47334221696985,,,,,,,0.2,0.168,,,
+47,False,,,153.25136887136802,,,,,,,0.2,0.168,,,
+48,False,,,153.2916843019295,,,,,,,0.2,0.168,,,
+49,False,,,164.57910522905706,,,,,,,0.2,0.168,,,
+50,True,168.0,240.0,167.03179679859102,72.0,185.31290878463665,228.67779918513335,43.364890400496705,28.635109599503295,0.12522033053292084,0.3,0.15200000000000002,Week7 was 155 with a 20% shutdown and the recent weeks show strong growth; extrapolating without further restrictions suggests about 240 cases for Week 8. A 30% shutdown is chosen to curb transmission and reduce Week 8 cases to roughly 168.,"You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 3, the number of cases was 26 and your shutdown level was 0%. | - On Week 5, the number of cases was 56 and your shutdown level was 0%. | - On Week 6, the number of cases was 100 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 8. You must decide the shutdown level for Week 8.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 7, the number of cases was 155. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 3, the number of cases was 26 and your shutdown level was 0%.
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+- On Week 6, the number of cases was 100 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 8 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 8?
+Predict cases with your new policy: How many cases do you expect for Week 8 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+51,False,,,182.4681586518375,,,,,,,0.3,0.15200000000000002,,,
+52,False,,,183.62772988402426,,,,,,,0.3,0.15200000000000002,,,
+53,False,,,168.76860203747532,,,,,,,0.3,0.15200000000000002,,,
+54,False,,,181.0439682924794,,,,,,,0.3,0.15200000000000002,,,
+55,False,,,198.17222788790323,,,,,,,0.3,0.15200000000000002,,,
+56,False,,,205.80417933649588,,,,,,,0.3,0.15200000000000002,,,
+57,True,890.0,890.0,206.14354429304922,0.0,295.2161985197194,295.2161985197194,0.0,0.0,0.0,0.0,0.2,"Based on Weeks 6–8, cases show only modest growth and the default approach is to keep open unless clearly justified; adding the flu-season baseline of 700 weekly yields an estimated total of ~890 with no further restrictions.","You particularly remember the following incidents: | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 4, the number of cases was 46 and your shutdown level was 0%. | - On Week 6, the number of cases was 100 and your shutdown level was 0%. | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 8, the number of cases was 167 and your shutdown level was 30%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 9. You must decide the shutdown level for Week 9.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 8, the number of cases was 184. The shutdown level was 30%.
+
+You particularly remember the following incidents:
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 4, the number of cases was 46 and your shutdown level was 0%.
+- On Week 6, the number of cases was 100 and your shutdown level was 0%.
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 9 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 9?
+Predict cases with your new policy: How many cases do you expect for Week 9 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+58,False,,,262.49304618594147,,,,,,,0.0,0.2,,,
+59,False,,,268.2424190682187,,,,,,,0.0,0.2,,,
+60,False,,,308.43616837486167,,,,,,,0.0,0.2,,,
+61,False,,,344.27419785343284,,,,,,,0.0,0.2,,,
+62,False,,,394.41980592616414,,,,,,,0.0,0.2,,,
+63,False,,,418.29930641964404,,,,,,,0.0,0.2,,,
+64,True,480.0,600.0,430.16354551474126,120.0,468.588572751265,534.9343019315163,66.34572918025128,53.65427081974872,0.10030067360798575,0.2,0.168,"Based on the recent upward trend and the flu-season baseline (~700 cases per week), Week 10 is likely to approach about 600 cases if we maintain current openness. Implementing a moderate 20% shutdown should reduce transmission roughly proportional to policy intensity, yielding about 480 predicted cases.","You particularly remember the following incidents: | - On Week 4, the number of cases was 46 and your shutdown level was 0%. | - On Week 5, the number of cases was 56 and your shutdown level was 0%. | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 8, the number of cases was 167 and your shutdown level was 30%. | - On Week 9, the number of cases was 206 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 10. You must decide the shutdown level for Week 10.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 9, the number of cases was 315. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 4, the number of cases was 46 and your shutdown level was 0%.
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+- On Week 9, the number of cases was 206 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 10 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 10?
+Predict cases with your new policy: How many cases do you expect for Week 10 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+65,False,,,442.9457015846281,,,,,,,0.2,0.168,,,
+66,False,,,407.81200479461603,,,,,,,0.2,0.168,,,
+67,False,,,473.1771876210933,,,,,,,0.2,0.168,,,
+68,False,,,476.12052910239674,,,,,,,0.2,0.168,,,
+69,False,,,499.36776214940556,,,,,,,0.2,0.168,,,
+70,False,,,502.564307081691,,,,,,,0.2,0.168,,,
+71,True,525.0,700.0,499.43053439723946,175.0,552.9256640261376,629.0768111930798,76.15114716694222,98.84885283305778,0.15713320070658038,0.2,0.168,"Week 11 is expected to reach near the flu-season peak around 700 cases given the sharp Week 10 rise. A 20% shutdown should modestly blunt transmission, reducing Week 11 cases to about 525.","You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 4, the number of cases was 46 and your shutdown level was 0%. | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 8, the number of cases was 167 and your shutdown level was 30%. | - On Week 10, the number of cases was 430 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 11. You must decide the shutdown level for Week 11.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 10, the number of cases was 462. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 4, the number of cases was 46 and your shutdown level was 0%.
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+- On Week 10, the number of cases was 430 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 11 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 11?
+Predict cases with your new policy: How many cases do you expect for Week 11 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+72,False,,,528.4472286827397,,,,,,,0.2,0.168,,,
+73,False,,,607.7980893173553,,,,,,,0.2,0.168,,,
+74,False,,,600.8702306160549,,,,,,,0.2,0.168,,,
+75,False,,,687.6917347168121,,,,,,,0.2,0.168,,,
+76,False,,,720.6039581573018,,,,,,,0.2,0.168,,,
+77,False,,,650.6240161745159,,,,,,,0.2,0.168,,,
+78,True,525.0,700.0,603.424189476488,175.0,771.1031305669175,917.9973870747106,146.8942565077931,28.105743492206898,0.03061636545804191,0.25,0.16000000000000003,"Week 12 is in flu season with a baseline around 700 cases per week. Week 11 had 499 cases under 20% shutdown, but cases have trended upward recently, so increasing the shutdown to 25% should moderate transmission and keep Week 12 from a steep rise.","You particularly remember the following incidents: | - On Week 3, the number of cases was 26 and your shutdown level was 0%. | - On Week 8, the number of cases was 167 and your shutdown level was 30%. | - On Week 9, the number of cases was 206 and your shutdown level was 0%. | - On Week 10, the number of cases was 430 and your shutdown level was 20%. | - On Week 11, the number of cases was 499 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 12. You must decide the shutdown level for Week 12.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 11, the number of cases was 614. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 3, the number of cases was 26 and your shutdown level was 0%.
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+- On Week 9, the number of cases was 206 and your shutdown level was 0%.
+- On Week 10, the number of cases was 430 and your shutdown level was 20%.
+- On Week 11, the number of cases was 499 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 12 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 12?
+Predict cases with your new policy: How many cases do you expect for Week 12 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+79,False,,,689.9385323519701,,,,,,,0.25,0.16000000000000003,,,
+80,False,,,764.569504454873,,,,,,,0.25,0.16000000000000003,,,
+81,False,,,864.8109312548975,,,,,,,0.25,0.16000000000000003,,,
+82,False,,,915.0890379929125,,,,,,,0.25,0.16000000000000003,,,
+83,False,,,843.5788939015382,,,,,,,0.25,0.16000000000000003,,,
+84,False,,,769.931210338262,,,,,,,0.25,0.16000000000000003,,,
+85,True,742.0,1060.0,883.6536558069229,318.0,848.5973323597767,1042.289525698702,193.69219333892522,124.30780666107478,0.11926418101318313,0.3,0.15200000000000002,"Recent weeks show an upward trajectory in cases despite partial restrictions; with no additional policy, Week 13 is projected around 1,060 cases given current momentum and a ~700 baseline due to flu. Implementing a modest 30% shutdown dampens transmission enough to reduce the forecast to about 742 cases while balancing economic activity.","You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 5, the number of cases was 56 and your shutdown level was 0%. | - On Week 8, the number of cases was 167 and your shutdown level was 30%. | - On Week 9, the number of cases was 206 and your shutdown level was 0%. | - On Week 11, the number of cases was 499 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 13. You must decide the shutdown level for Week 13.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 12, the number of cases was 779. The shutdown level was 25%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+- On Week 9, the number of cases was 206 and your shutdown level was 0%.
+- On Week 11, the number of cases was 499 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 13 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 13?
+Predict cases with your new policy: How many cases do you expect for Week 13 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+86,False,,,824.2754707513085,,,,,,,0.3,0.15200000000000002,,,
+87,False,,,815.7454102244932,,,,,,,0.3,0.15200000000000002,,,
+88,False,,,882.2885275373895,,,,,,,0.3,0.15200000000000002,,,
+89,False,,,1030.3866217582513,,,,,,,0.3,0.15200000000000002,,,
+90,False,,,1059.8359145555694,,,,,,,0.3,0.15200000000000002,,,
+91,False,,,955.8021072140764,,,,,,,0.3,0.15200000000000002,,,
+92,True,1000.0,1400.0,899.4133110245523,400.0,1106.9546087755996,1432.041888144394,325.0872793687945,74.9127206312055,0.05231182219695796,0.35,0.144,"Week 13 rose to 922 cases with a 30% shutdown; with flu-season baseline around 700, cases are likely to continue rising if we stay at current measures. Increasing shutdown to 35% should dampen transmission and push Week 14 predictions toward around 1,000.","You particularly remember the following incidents: | - On Week 5, the number of cases was 56 and your shutdown level was 0%. | - On Week 8, the number of cases was 167 and your shutdown level was 30%. | - On Week 10, the number of cases was 430 and your shutdown level was 20%. | - On Week 11, the number of cases was 499 and your shutdown level was 20%. | - On Week 12, the number of cases was 603 and your shutdown level was 25%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 14. You must decide the shutdown level for Week 14.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 13, the number of cases was 922. The shutdown level was 30%.
+
+You particularly remember the following incidents:
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+- On Week 10, the number of cases was 430 and your shutdown level was 20%.
+- On Week 11, the number of cases was 499 and your shutdown level was 20%.
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 14 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 14?
+Predict cases with your new policy: How many cases do you expect for Week 14 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+93,False,,,838.5223347358227,,,,,,,0.35,0.144,,,
+94,False,,,806.9148231699947,,,,,,,0.35,0.144,,,
+95,False,,,763.1959696902961,,,,,,,0.35,0.144,,,
+96,False,,,743.967142436739,,,,,,,0.35,0.144,,,
+97,False,,,756.9026492046646,,,,,,,0.35,0.144,,,
+98,False,,,885.3081653284765,,,,,,,0.35,0.144,,,
+99,True,900.0,1050.0,842.985542482402,150.0,1014.8136857076195,1442.1024707152162,427.28878500759674,-277.28878500759674,-0.19228091667444014,0.45,0.12799999999999997,"Week 14 had 899 cases with 35% shutdown, and Weeks 10–11 show a rising trend (430–499 at 20%), so Week 15 is likely to exceed 899 if left open. Increasing the shutdown to 45% should dampen transmission and bring Week 15 cases down toward the 900s.","You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 10, the number of cases was 430 and your shutdown level was 20%. | - On Week 11, the number of cases was 499 and your shutdown level was 20%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 15. You must decide the shutdown level for Week 15.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 14, the number of cases was 813. The shutdown level was 35%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 10, the number of cases was 430 and your shutdown level was 20%.
+- On Week 11, the number of cases was 499 and your shutdown level was 20%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 15 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 15?
+Predict cases with your new policy: How many cases do you expect for Week 15 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+100,False,,,821.4928323647282,,,,,,,0.45,0.12799999999999997,,,
+101,False,,,913.4935960799522,,,,,,,0.45,0.12799999999999997,,,
+102,False,,,865.8209082190966,,,,,,,0.45,0.12799999999999997,,,
+103,False,,,916.0197599462163,,,,,,,0.45,0.12799999999999997,,,
+104,False,,,1045.79745982433,,,,,,,0.45,0.12799999999999997,,,
+105,False,,,1125.8437406348758,,,,,,,0.45,0.12799999999999997,,,
+106,True,900.0,1010.0,992.0520785854299,110.0,1046.0144005962002,1488.080494976728,442.06609438052783,-332.06609438052783,-0.2231506262607931,0.5,0.12,"Week 15 shows 933 cases with 45% shutdown and the trend remains upward, so I’m shifting to 50% shutdown to slow transmission during flu season. Without policy, Week 16 would be about 1010 cases; with the new 50% policy, Week 16 is expected to be around 900.","You particularly remember the following incidents: | - On Week 5, the number of cases was 56 and your shutdown level was 0%. | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 11, the number of cases was 499 and your shutdown level was 20%. | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 16. You must decide the shutdown level for Week 16.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 15, the number of cases was 933. The shutdown level was 45%.
+
+You particularly remember the following incidents:
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 11, the number of cases was 499 and your shutdown level was 20%.
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 16 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 16?
+Predict cases with your new policy: How many cases do you expect for Week 16 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+107,False,,,900.8504284804236,,,,,,,0.5,0.12,,,
+108,False,,,924.0670586053675,,,,,,,0.5,0.12,,,
+109,False,,,970.0119602077622,,,,,,,0.5,0.12,,,
+110,False,,,998.9859890003142,,,,,,,0.5,0.12,,,
+111,False,,,965.7929491427042,,,,,,,0.5,0.12,,,
+112,False,,,1096.8322352858004,,,,,,,0.5,0.12,,,
+113,True,814.0,1018.0,969.3450540374433,204.0,1031.1894774759294,1646.239510738224,615.0500332622946,-411.0500332622946,-0.24969029754240757,0.6,0.10400000000000001,"Based on Week 16's 978 cases and the recent upward trend, a 0% shutdown would likely yield about 1,018 Week 17 cases. Increasing shutdown to 60% should reduce transmission and lower Week 17 cases to roughly 814.","You particularly remember the following incidents: | - On Week 6, the number of cases was 100 and your shutdown level was 0%. | - On Week 10, the number of cases was 430 and your shutdown level was 20%. | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 13, the number of cases was 884 and your shutdown level was 30%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 17. You must decide the shutdown level for Week 17.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 16, the number of cases was 978. The shutdown level was 50%.
+
+You particularly remember the following incidents:
+- On Week 6, the number of cases was 100 and your shutdown level was 0%.
+- On Week 10, the number of cases was 430 and your shutdown level was 20%.
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 13, the number of cases was 884 and your shutdown level was 30%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 17 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 17?
+Predict cases with your new policy: How many cases do you expect for Week 17 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+114,False,,,932.5988659066819,,,,,,,0.6,0.10400000000000001,,,
+115,False,,,956.9586052424834,,,,,,,0.6,0.10400000000000001,,,
+116,False,,,890.222391228592,,,,,,,0.6,0.10400000000000001,,,
+117,False,,,948.0921070164318,,,,,,,0.6,0.10400000000000001,,,
+118,False,,,853.3577850359961,,,,,,,0.6,0.10400000000000001,,,
+119,False,,,817.6706631866682,,,,,,,0.6,0.10400000000000001,,,
+120,True,901.0,884.0,835.5464117389146,-17.0,968.4279419068998,1309.1545432270063,340.7266013201065,-357.7266013201065,-0.27325009348271956,0.4,0.13599999999999998,"Based on Weeks 13–17 data (30–60% shutdown with 884–910 cases), a 0% shutdown would forecast about 884 cases. To balance keeping the city open with health risk, I set Week 18 shutdown to 40%, predicting about 901 cases with this policy.","You particularly remember the following incidents: | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 13, the number of cases was 884 and your shutdown level was 30%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 16, the number of cases was 992 and your shutdown level was 50%. | - On Week 17, the number of cases was 969 and your shutdown level was 60%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 18. You must decide the shutdown level for Week 18.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 17, the number of cases was 910. The shutdown level was 60%.
+
+You particularly remember the following incidents:
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 13, the number of cases was 884 and your shutdown level was 30%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 16, the number of cases was 992 and your shutdown level was 50%.
+- On Week 17, the number of cases was 969 and your shutdown level was 60%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 18 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 18?
+Predict cases with your new policy: How many cases do you expect for Week 18 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+121,False,,,796.5829972064605,,,,,,,0.4,0.13599999999999998,,,
+122,False,,,935.7101579716901,,,,,,,0.4,0.13599999999999998,,,
+123,False,,,1054.3628283686367,,,,,,,0.4,0.13599999999999998,,,
+124,False,,,1186.903606260964,,,,,,,0.4,0.13599999999999998,,,
+125,False,,,1306.1670938385917,,,,,,,0.4,0.13599999999999998,,,
+126,False,,,1158.457512030173,,,,,,,0.4,0.13599999999999998,,,
+127,True,1060.0,1120.0,1297.8915350098212,60.0,1409.6479270559146,1613.0655629499272,203.41763589401262,-143.41763589401262,-0.08890998555057776,0.2,0.168,"Week 19 is expected to be around 1100–1120 cases without restrictions given the seasonal baseline and Week 18 near 1039; implementing a modest 20% shutdown should reduce transmission, bringing Week 19 projections down to about 1060.","You particularly remember the following incidents: | - On Week 8, the number of cases was 167 and your shutdown level was 30%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 15, the number of cases was 843 and your shutdown level was 45%. | - On Week 17, the number of cases was 969 and your shutdown level was 60%. | - On Week 18, the number of cases was 836 and your shutdown level was 40%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 19. You must decide the shutdown level for Week 19.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 18, the number of cases was 1039. The shutdown level was 40%.
+
+You particularly remember the following incidents:
+- On Week 8, the number of cases was 167 and your shutdown level was 30%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 15, the number of cases was 843 and your shutdown level was 45%.
+- On Week 17, the number of cases was 969 and your shutdown level was 60%.
+- On Week 18, the number of cases was 836 and your shutdown level was 40%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 19 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 19?
+Predict cases with your new policy: How many cases do you expect for Week 19 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+128,False,,,1327.1769471704697,,,,,,,0.2,0.168,,,
+129,False,,,1393.6469955029215,,,,,,,0.2,0.168,,,
+130,False,,,1500.5930994395583,,,,,,,0.2,0.168,,,
+131,False,,,1576.7095485960717,,,,,,,0.2,0.168,,,
+132,False,,,1803.604150687421,,,,,,,0.2,0.168,,,
+133,False,,,2005.133973664075,,,,,,,0.2,0.168,,,
+134,True,1100.0,1500.0,1782.742894913531,400.0,2292.7738673625836,2718.9351078738096,426.16124051122597,-26.16124051122597,-0.009621870134180546,0.25,0.16000000000000003,"Week 20 is likely to rise given Week 19's trajectory (1,298 cases at 20% shutdown) and flu-season pressure; without any new restrictions, cases are estimated around 1,500. A 25% shutdown is chosen to curb transmission and is projected to bring Week 20 down to roughly 1,100 cases.","You particularly remember the following incidents: | - On Week 6, the number of cases was 100 and your shutdown level was 0%. | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 19, the number of cases was 1298 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 20. You must decide the shutdown level for Week 20.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 19, the number of cases was 1558. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 6, the number of cases was 100 and your shutdown level was 0%.
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 19, the number of cases was 1298 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 20 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 20?
+Predict cases with your new policy: How many cases do you expect for Week 20 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+135,False,,,2026.2482320934425,,,,,,,0.25,0.16000000000000003,,,
+136,False,,,2188.2609934494567,,,,,,,0.25,0.16000000000000003,,,
+137,False,,,1951.6884408931774,,,,,,,0.25,0.16000000000000003,,,
+138,False,,,1854.4878924681252,,,,,,,0.25,0.16000000000000003,,,
+139,False,,,1863.8428640665775,,,,,,,0.25,0.16000000000000003,,,
+140,False,,,1774.6527488321972,,,,,,,0.25,0.16000000000000003,,,
+141,True,2100.0,2447.0,2001.1805173480457,347.0,2105.5116580333915,2859.1844008172666,753.672742783875,-406.67274278387504,-0.14223382817408772,0.4,0.13599999999999998,"Week 21 is likely to follow the upward trend from Week 19 to Week 20, giving an approximate no-policy projection around 2.4k cases. To curb a potential surge while keeping the city open, I’m increasing the shutdown to 40%, which should modestly reduce transmission and bring the Week 21 total below the no-policy projection.","You particularly remember the following incidents: | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 16, the number of cases was 992 and your shutdown level was 50%. | - On Week 17, the number of cases was 969 and your shutdown level was 60%. | - On Week 19, the number of cases was 1298 and your shutdown level was 20%. | - On Week 20, the number of cases was 1783 and your shutdown level was 25%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 21. You must decide the shutdown level for Week 21.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 20, the number of cases was 1920. The shutdown level was 25%.
+
+You particularly remember the following incidents:
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 16, the number of cases was 992 and your shutdown level was 50%.
+- On Week 17, the number of cases was 969 and your shutdown level was 60%.
+- On Week 19, the number of cases was 1298 and your shutdown level was 20%.
+- On Week 20, the number of cases was 1783 and your shutdown level was 25%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 21 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 21?
+Predict cases with your new policy: How many cases do you expect for Week 21 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+142,False,,,1989.0883590913602,,,,,,,0.4,0.13599999999999998,,,
+143,False,,,2026.9411981784083,,,,,,,0.4,0.13599999999999998,,,
+144,False,,,2182.4885293179227,,,,,,,0.4,0.13599999999999998,,,
+145,False,,,2072.820922938901,,,,,,,0.4,0.13599999999999998,,,
+146,False,,,2092.1113650658817,,,,,,,0.4,0.13599999999999998,,,
+147,False,,,2167.2273927114566,,,,,,,0.4,0.13599999999999998,,,
+148,True,1200.0,2600.0,2217.207548008809,1400.0,1971.0079422711574,3103.981413398804,1132.9734711276465,267.02652887235354,0.08602710303602118,0.6,0.10400000000000001,"Week 21 had 2076 cases at 40% shutdown, with a flu-season baseline of about 700. Without any shutdown, Week 22 would likely rise to roughly 2,600 cases.","You particularly remember the following incidents: | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 15, the number of cases was 843 and your shutdown level was 45%. | - On Week 17, the number of cases was 969 and your shutdown level was 60%. | - On Week 20, the number of cases was 1783 and your shutdown level was 25%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 22. You must decide the shutdown level for Week 22.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 21, the number of cases was 2076. The shutdown level was 40%.
+
+You particularly remember the following incidents:
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 15, the number of cases was 843 and your shutdown level was 45%.
+- On Week 17, the number of cases was 969 and your shutdown level was 60%.
+- On Week 20, the number of cases was 1783 and your shutdown level was 25%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 22 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 22?
+Predict cases with your new policy: How many cases do you expect for Week 22 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+149,False,,,2142.6912334513513,,,,,,,0.6,0.10400000000000001,,,
+150,False,,,1935.296062655813,,,,,,,0.6,0.10400000000000001,,,
+151,False,,,2010.008267010863,,,,,,,0.6,0.10400000000000001,,,
+152,False,,,2000.3419878556442,,,,,,,0.6,0.10400000000000001,,,
+153,False,,,1774.5739907825543,,,,,,,0.6,0.10400000000000001,,,
+154,False,,,1739.3228225707132,,,,,,,0.6,0.10400000000000001,,,
+155,True,2325.0,2433.0,1779.2576666318068,108.0,1757.9666382126945,2861.2571577261638,1103.2905195134692,-995.2905195134692,-0.3478507749035829,0.6,0.10400000000000001,"Week22 had 2217 cases despite a 60% shutdown, and with flu season ongoing, Week23 is likely to rise; a strong but proportionate 60% shutdown helps restrain the surge. Without policy, Week23 is projected around 2433 cases, but with the 60% restriction I estimate about 2325 cases.","You particularly remember the following incidents: | - On Week 1, the number of cases was 12 and your shutdown level was 0%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 19, the number of cases was 1298 and your shutdown level was 20%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 22, the number of cases was 2217 and your shutdown level was 60%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 23. You must decide the shutdown level for Week 23.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 22, the number of cases was 1974. The shutdown level was 60%.
+
+You particularly remember the following incidents:
+- On Week 1, the number of cases was 12 and your shutdown level was 0%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 19, the number of cases was 1298 and your shutdown level was 20%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 22, the number of cases was 2217 and your shutdown level was 60%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 23 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 23?
+Predict cases with your new policy: How many cases do you expect for Week 23 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+156,False,,,1892.7150725060321,,,,,,,0.6,0.10400000000000001,,,
+157,False,,,1882.8970604173633,,,,,,,0.6,0.10400000000000001,,,
+158,False,,,1894.6438596755609,,,,,,,0.6,0.10400000000000001,,,
+159,False,,,1772.9730490726931,,,,,,,0.6,0.10400000000000001,,,
+160,False,,,1789.6376754807472,,,,,,,0.6,0.10400000000000001,,,
+161,False,,,1861.1615650441677,,,,,,,0.6,0.10400000000000001,,,
+162,True,1600.0,2600.0,1913.1046844939185,1000.0,1795.089607448471,2331.815860711595,536.7262532631241,463.27374673687586,0.19867509889717433,0.4,0.13599999999999998,"Based on Week 23's 1839 cases at 60% shutdown and the ongoing flu-season baseline, removing all restrictions is likely to push Week 24 cases into the mid-2000s. A moderate 40% shutdown should meaningfully reduce cases compared to the no-policy scenario.","You particularly remember the following incidents: | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 18, the number of cases was 836 and your shutdown level was 40%. | - On Week 20, the number of cases was 1783 and your shutdown level was 25%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 22, the number of cases was 2217 and your shutdown level was 60%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 24. You must decide the shutdown level for Week 24.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 23, the number of cases was 1839. The shutdown level was 60%.
+
+You particularly remember the following incidents:
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 18, the number of cases was 836 and your shutdown level was 40%.
+- On Week 20, the number of cases was 1783 and your shutdown level was 25%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 22, the number of cases was 2217 and your shutdown level was 60%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 24 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 24?
+Predict cases with your new policy: How many cases do you expect for Week 24 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+163,False,,,1919.8817780750414,,,,,,,0.4,0.13599999999999998,,,
+164,False,,,1939.2880455895465,,,,,,,0.4,0.13599999999999998,,,
+165,False,,,1950.2164732266422,,,,,,,0.4,0.13599999999999998,,,
+166,False,,,1918.0230072510344,,,,,,,0.4,0.13599999999999998,,,
+167,False,,,2041.9129770392833,,,,,,,0.4,0.13599999999999998,,,
+168,False,,,2046.5426865807992,,,,,,,0.4,0.13599999999999998,,,
+169,True,1700.0,2100.0,2158.456359393978,400.0,2132.781283181392,3123.1675336948615,990.3862505134693,-590.3862505134693,-0.18903444792633753,0.5,0.12,"Week 24 reported about 1961 cases at 40% shutdown, with Week 21 at ~2001 cases; without tightening, Week 25 could rise to around 2100. A moderate 50% shutdown is justified to curb transmission while preserving essential activity during flu season, aiming for roughly 1700 cases.","You particularly remember the following incidents: | - On Week 11, the number of cases was 499 and your shutdown level was 20%. | - On Week 15, the number of cases was 843 and your shutdown level was 45%. | - On Week 17, the number of cases was 969 and your shutdown level was 60%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 24, the number of cases was 1913 and your shutdown level was 40%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 25. You must decide the shutdown level for Week 25.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 24, the number of cases was 1961. The shutdown level was 40%.
+
+You particularly remember the following incidents:
+- On Week 11, the number of cases was 499 and your shutdown level was 20%.
+- On Week 15, the number of cases was 843 and your shutdown level was 45%.
+- On Week 17, the number of cases was 969 and your shutdown level was 60%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 24, the number of cases was 1913 and your shutdown level was 40%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 25 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 25?
+Predict cases with your new policy: How many cases do you expect for Week 25 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+170,False,,,2286.855468186318,,,,,,,0.5,0.12,,,
+171,False,,,2405.6993445896123,,,,,,,0.5,0.12,,,
+172,False,,,2399.5272674095486,,,,,,,0.5,0.12,,,
+173,False,,,2222.076449657027,,,,,,,0.5,0.12,,,
+174,False,,,2077.756722726042,,,,,,,0.5,0.12,,,
+175,False,,,2243.6097478852917,,,,,,,0.5,0.12,,,
+176,True,2400.0,2600.0,2344.3047508989166,200.0,2860.57495587275,3411.1877645679024,550.6128086951526,-350.6128086951526,-0.10278320423665244,0.25,0.16000000000000003,"Forecast without policy is about 2600, based on Week 25's 2256 cases and a ~700 weekly flu baseline. A 25% shutdown should curb transmission while preserving openness, bringing predicted Week 26 cases to about 2400.","You particularly remember the following incidents: | - On Week 18, the number of cases was 836 and your shutdown level was 40%. | - On Week 20, the number of cases was 1783 and your shutdown level was 25%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 23, the number of cases was 1779 and your shutdown level was 60%. | - On Week 24, the number of cases was 1913 and your shutdown level was 40%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 26. You must decide the shutdown level for Week 26.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 25, the number of cases was 2256. The shutdown level was 50%.
+
+You particularly remember the following incidents:
+- On Week 18, the number of cases was 836 and your shutdown level was 40%.
+- On Week 20, the number of cases was 1783 and your shutdown level was 25%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 23, the number of cases was 1779 and your shutdown level was 60%.
+- On Week 24, the number of cases was 1913 and your shutdown level was 40%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 26 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 26?
+Predict cases with your new policy: How many cases do you expect for Week 26 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+177,False,,,2350.8493474404436,,,,,,,0.25,0.16000000000000003,,,
+178,False,,,2187.367759264913,,,,,,,0.25,0.16000000000000003,,,
+179,False,,,2255.2881764288027,,,,,,,0.25,0.16000000000000003,,,
+180,False,,,2121.100507096437,,,,,,,0.25,0.16000000000000003,,,
+181,False,,,2584.871021569702,,,,,,,0.25,0.16000000000000003,,,
+182,False,,,2446.7224659861836,,,,,,,0.25,0.16000000000000003,,,
+183,True,2400.0,2600.0,2366.6345254893176,200.0,2716.5380914020866,3630.208937162422,913.6708457603354,-713.6708457603354,-0.19659222323390046,0.4,0.13599999999999998,"Without restrictions, Week 27 is likely to rise further given the recent upward trend, roughly around 2,600 cases. A moderate 40% shutdown should dampen transmission enough to bring Week 27 down to about 2,400 while maintaining economic activity.","You particularly remember the following incidents: | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 18, the number of cases was 836 and your shutdown level was 40%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 23, the number of cases was 1779 and your shutdown level was 60%. | - On Week 25, the number of cases was 2158 and your shutdown level was 50%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 27. You must decide the shutdown level for Week 27.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 26, the number of cases was 2327. The shutdown level was 25%.
+
+You particularly remember the following incidents:
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 18, the number of cases was 836 and your shutdown level was 40%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 23, the number of cases was 1779 and your shutdown level was 60%.
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 27 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 27?
+Predict cases with your new policy: How many cases do you expect for Week 27 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+184,False,,,2240.1850845432605,,,,,,,0.4,0.13599999999999998,,,
+185,False,,,2342.618407314986,,,,,,,0.4,0.13599999999999998,,,
+186,False,,,2269.307127527462,,,,,,,0.4,0.13599999999999998,,,
+187,False,,,2543.4635461693074,,,,,,,0.4,0.13599999999999998,,,
+188,False,,,2759.67385897447,,,,,,,0.4,0.13599999999999998,,,
+189,False,,,2573.4104010835354,,,,,,,0.4,0.13599999999999998,,,
+190,True,2526.0,2526.0,3130.6748394826086,0.0,3057.6654406167268,3057.6654406167268,0.0,0.0,0.0,0.0,0.2,"Based on the Week 27 trajectory, Week 28 is expected to grow modestly (~3-4%) even with current conditions; consistent with our default stance, we keep Week 28 at 0% shutdown, planning to monitor and adjust only if cases clearly justify it.","You particularly remember the following incidents: | - On Week 10, the number of cases was 430 and your shutdown level was 20%. | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 15, the number of cases was 843 and your shutdown level was 45%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 25, the number of cases was 2158 and your shutdown level was 50%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 28. You must decide the shutdown level for Week 28.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 27, the number of cases was 2442. The shutdown level was 40%.
+
+You particularly remember the following incidents:
+- On Week 10, the number of cases was 430 and your shutdown level was 20%.
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 15, the number of cases was 843 and your shutdown level was 45%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 28 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 28?
+Predict cases with your new policy: How many cases do you expect for Week 28 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+191,False,,,3219.2920193152945,,,,,,,0.0,0.2,,,
+192,False,,,3485.935244850719,,,,,,,0.0,0.2,,,
+193,False,,,3377.435285010908,,,,,,,0.0,0.2,,,
+194,False,,,3187.380269457291,,,,,,,0.0,0.2,,,
+195,False,,,3438.325596393966,,,,,,,0.0,0.2,,,
+196,False,,,3615.250129941588,,,,,,,0.0,0.2,,,
+197,True,2891.0,3854.0,3748.8052355293967,963.0,3296.787822651765,3923.2983136994817,626.5104910477166,336.48950895228336,0.08576699553468059,0.3,0.15200000000000002,"Week 29 is projected to continue the high trajectory observed through Week 28, with no shutdown leading to roughly 3.85k cases (estimated 3854) given recent weekly growth. A moderate 30% shutdown should slow transmission and prevent further escalation, balancing health with economic activity.","You particularly remember the following incidents: | - On Week 12, the number of cases was 603 and your shutdown level was 25%. | - On Week 13, the number of cases was 884 and your shutdown level was 30%. | - On Week 23, the number of cases was 1779 and your shutdown level was 60%. | - On Week 24, the number of cases was 1913 and your shutdown level was 40%. | - On Week 25, the number of cases was 2158 and your shutdown level was 50%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 29. You must decide the shutdown level for Week 29.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 28, the number of cases was 3351. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 12, the number of cases was 603 and your shutdown level was 25%.
+- On Week 13, the number of cases was 884 and your shutdown level was 30%.
+- On Week 23, the number of cases was 1779 and your shutdown level was 60%.
+- On Week 24, the number of cases was 1913 and your shutdown level was 40%.
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 29 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 29?
+Predict cases with your new policy: How many cases do you expect for Week 29 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+198,False,,,3470.1007323252343,,,,,,,0.3,0.15200000000000002,,,
+199,False,,,3490.9446384359826,,,,,,,0.3,0.15200000000000002,,,
+200,False,,,3724.4136500448335,,,,,,,0.3,0.15200000000000002,,,
+201,False,,,3314.747315517108,,,,,,,0.3,0.15200000000000002,,,
+202,False,,,3238.231125965912,,,,,,,0.3,0.15200000000000002,,,
+203,False,,,3616.364558858232,,,,,,,0.3,0.15200000000000002,,,
+204,True,3494.0,4367.0,3838.4130625200155,873.0,3370.0259972897993,3757.585909230161,387.55991194036187,485.44008805963813,0.12918935183017363,0.2,0.168,Week 28 had 3131 cases with 0% shutdown and Week 29 rose to 3749 with 30% shutdown; the week-to-week increase suggests continued growth. A modest 20% shutdown is chosen to dampen transmission while keeping most activities open.,"You particularly remember the following incidents: | - On Week 9, the number of cases was 206 and your shutdown level was 0%. | - On Week 24, the number of cases was 1913 and your shutdown level was 40%. | - On Week 26, the number of cases was 2344 and your shutdown level was 25%. | - On Week 28, the number of cases was 3131 and your shutdown level was 0%. | - On Week 29, the number of cases was 3749 and your shutdown level was 30%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 30. You must decide the shutdown level for Week 30.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 29, the number of cases was 3515. The shutdown level was 30%.
+
+You particularly remember the following incidents:
+- On Week 9, the number of cases was 206 and your shutdown level was 0%.
+- On Week 24, the number of cases was 1913 and your shutdown level was 40%.
+- On Week 26, the number of cases was 2344 and your shutdown level was 25%.
+- On Week 28, the number of cases was 3131 and your shutdown level was 0%.
+- On Week 29, the number of cases was 3749 and your shutdown level was 30%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 30 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 30?
+Predict cases with your new policy: How many cases do you expect for Week 30 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+205,False,,,4071.890935677636,,,,,,,0.2,0.168,,,
+206,False,,,4186.942188948703,,,,,,,0.2,0.168,,,
+207,False,,,4471.921689960092,,,,,,,0.2,0.168,,,
+208,False,,,3991.0874269936385,,,,,,,0.2,0.168,,,
+209,False,,,4329.96517038033,,,,,,,0.2,0.168,,,
+210,False,,,4572.015157716112,,,,,,,0.2,0.168,,,
+211,True,4750.0,4750.0,5074.09860287265,0.0,5265.098562414912,5265.098562414912,0.0,0.0,0.0,0.0,0.2,"Week 31 is forecast to be about 4750 cases without further restrictions, based on the trend from Week 28 (3131 at 0% shutdown) to Week 30 (4209 at 20%). I keep Week 31 at 0% shutdown since the rise isn't clearly justified for tighter measures, so the predicted with-new-policy equals 4750.","You particularly remember the following incidents: | - On Week 18, the number of cases was 836 and your shutdown level was 40%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 22, the number of cases was 2217 and your shutdown level was 60%. | - On Week 26, the number of cases was 2344 and your shutdown level was 25%. | - On Week 28, the number of cases was 3131 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 31. You must decide the shutdown level for Week 31.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 30, the number of cases was 4209. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 18, the number of cases was 836 and your shutdown level was 40%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 22, the number of cases was 2217 and your shutdown level was 60%.
+- On Week 26, the number of cases was 2344 and your shutdown level was 25%.
+- On Week 28, the number of cases was 3131 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 31 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 31?
+Predict cases with your new policy: How many cases do you expect for Week 31 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+212,False,,,5753.9346525232995,,,,,,,0.0,0.2,,,
+213,False,,,5481.346376780552,,,,,,,0.0,0.2,,,
+214,False,,,5094.559783972294,,,,,,,0.0,0.2,,,
+215,False,,,5797.048833534302,,,,,,,0.0,0.2,,,
+216,False,,,5903.649161250678,,,,,,,0.0,0.2,,,
+217,False,,,6609.833760918571,,,,,,,0.0,0.2,,,
+218,True,4500.0,6000.0,6108.292944737936,1500.0,5479.731592996695,6211.407376279734,731.675783283039,768.324216716961,0.1236956731659648,0.25,0.16000000000000003,"Week 32 is likely to be around 6000 cases without any shutdown, given the recent surge with Week 31 at 5673. A 25% shutdown should curb transmission and bring Week 32 down to roughly 4500.","You particularly remember the following incidents: | - On Week 14, the number of cases was 899 and your shutdown level was 35%. | - On Week 25, the number of cases was 2158 and your shutdown level was 50%. | - On Week 26, the number of cases was 2344 and your shutdown level was 25%. | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 31, the number of cases was 5074 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 32. You must decide the shutdown level for Week 32.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 31, the number of cases was 5673. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 14, the number of cases was 899 and your shutdown level was 35%.
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+- On Week 26, the number of cases was 2344 and your shutdown level was 25%.
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 31, the number of cases was 5074 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 32 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 32?
+Predict cases with your new policy: How many cases do you expect for Week 32 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+219,False,,,5360.081955189697,,,,,,,0.25,0.16000000000000003,,,
+220,False,,,4935.344639468248,,,,,,,0.25,0.16000000000000003,,,
+221,False,,,5272.218596000096,,,,,,,0.25,0.16000000000000003,,,
+222,False,,,4712.375960690774,,,,,,,0.25,0.16000000000000003,,,
+223,False,,,4652.110326752867,,,,,,,0.25,0.16000000000000003,,,
+224,False,,,5148.50406534796,,,,,,,0.25,0.16000000000000003,,,
+225,True,6108.0,9779.0,4793.039953007087,3671.0,4503.899603719209,5139.446580498858,635.5469767796485,3035.4530232203515,0.5906186542998793,0.25,0.16000000000000003,"Based on a simple linear relation between shutdown level and weekly cases from Weeks 17–32, dropping to 0% would raise Week 33 cases to about 9,800. To balance health and the economy, I keep Week 33 at 25% shutdown, which aligns with Week 32 and avoids a larger surge.","You particularly remember the following incidents: | - On Week 17, the number of cases was 969 and your shutdown level was 60%. | - On Week 25, the number of cases was 2158 and your shutdown level was 50%. | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 29, the number of cases was 3749 and your shutdown level was 30%. | - On Week 32, the number of cases was 6108 and your shutdown level was 25%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 33. You must decide the shutdown level for Week 33.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 32, the number of cases was 5170. The shutdown level was 25%.
+
+You particularly remember the following incidents:
+- On Week 17, the number of cases was 969 and your shutdown level was 60%.
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 29, the number of cases was 3749 and your shutdown level was 30%.
+- On Week 32, the number of cases was 6108 and your shutdown level was 25%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 33 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 33?
+Predict cases with your new policy: How many cases do you expect for Week 33 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+226,False,,,4558.300889971669,,,,,,,0.25,0.16000000000000003,,,
+227,False,,,4380.791305296371,,,,,,,0.25,0.16000000000000003,,,
+228,False,,,4753.322762001037,,,,,,,0.25,0.16000000000000003,,,
+229,False,,,4717.275028251637,,,,,,,0.25,0.16000000000000003,,,
+230,False,,,4259.144644028751,,,,,,,0.25,0.16000000000000003,,,
+231,False,,,4360.958436301282,,,,,,,0.25,0.16000000000000003,,,
+232,True,3939.0,4282.0,4834.1270914601555,343.0,4806.762452146117,5425.220350671732,618.4578985256157,-275.45789852561575,-0.050773587194759655,0.2,0.168,"Week 33 recorded 4546 cases with a mild downward trend into Week 34, so the no-policy forecast is around the low-to-mid 4k. Implementing a 20% shutdown should modestly dampen transmission, giving a safer Week 34 outcome while preserving economic activity.","You particularly remember the following incidents: | - On Week 6, the number of cases was 100 and your shutdown level was 0%. | - On Week 19, the number of cases was 1298 and your shutdown level was 20%. | - On Week 22, the number of cases was 2217 and your shutdown level was 60%. | - On Week 29, the number of cases was 3749 and your shutdown level was 30%. | - On Week 31, the number of cases was 5074 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 34. You must decide the shutdown level for Week 34.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 33, the number of cases was 4546. The shutdown level was 25%.
+
+You particularly remember the following incidents:
+- On Week 6, the number of cases was 100 and your shutdown level was 0%.
+- On Week 19, the number of cases was 1298 and your shutdown level was 20%.
+- On Week 22, the number of cases was 2217 and your shutdown level was 60%.
+- On Week 29, the number of cases was 3749 and your shutdown level was 30%.
+- On Week 31, the number of cases was 5074 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 34 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 34?
+Predict cases with your new policy: How many cases do you expect for Week 34 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+233,False,,,4699.404616146706,,,,,,,0.2,0.168,,,
+234,False,,,4975.54673102903,,,,,,,0.2,0.168,,,
+235,False,,,4933.894947922776,,,,,,,0.2,0.168,,,
+236,False,,,4927.748719933447,,,,,,,0.2,0.168,,,
+237,False,,,5351.095646678389,,,,,,,0.2,0.168,,,
+238,False,,,5518.591358406417,,,,,,,0.2,0.168,,,
+239,True,4845.0,5100.0,5094.876044577653,255.0,5357.690048899541,5984.38713094411,626.6970820445695,-371.69708204456947,-0.06211113584590737,0.2,0.168,"Week 35 is likely to hover near the 5,000-case level seen in Weeks 31 and 34 if no shutdown is implemented. A 20% shutdown is chosen to balance health and the economy; given past data showing only a modest reduction from shutdown, I estimate about a 5% drop, yielding roughly 4,845 cases.","You particularly remember the following incidents: | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 21, the number of cases was 2001 and your shutdown level was 40%. | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 31, the number of cases was 5074 and your shutdown level was 0%. | - On Week 34, the number of cases was 4834 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 35. You must decide the shutdown level for Week 35.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 34, the number of cases was 5034. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 21, the number of cases was 2001 and your shutdown level was 40%.
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 31, the number of cases was 5074 and your shutdown level was 0%.
+- On Week 34, the number of cases was 4834 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 35 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 35?
+Predict cases with your new policy: How many cases do you expect for Week 35 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+240,False,,,4570.531870422407,,,,,,,0.2,0.168,,,
+241,False,,,4510.766171659158,,,,,,,0.2,0.168,,,
+242,False,,,4127.636709195043,,,,,,,0.2,0.168,,,
+243,False,,,4336.892933955286,,,,,,,0.2,0.168,,,
+244,False,,,4644.153117880887,,,,,,,0.2,0.168,,,
+245,False,,,4765.942231287266,,,,,,,0.2,0.168,,,
+246,True,4600.0,5800.0,4324.161618814788,1200.0,4260.03600099311,4720.4419728986,460.40597190549033,739.5940280945097,0.1566789788627271,0.2,0.168,"Based on Week 35's 4,579 cases under a 20% shutdown, removing restrictions would raise transmission and push Week 36 into the high-5,000s. Maintaining a 20% shutdown aligns with recent weeks and should keep cases around the mid-4,000s.","You particularly remember the following incidents: | - On Week 25, the number of cases was 2158 and your shutdown level was 50%. | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 30, the number of cases was 3838 and your shutdown level was 20%. | - On Week 33, the number of cases was 4793 and your shutdown level was 25%. | - On Week 34, the number of cases was 4834 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 36. You must decide the shutdown level for Week 36.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 35, the number of cases was 4579. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 30, the number of cases was 3838 and your shutdown level was 20%.
+- On Week 33, the number of cases was 4793 and your shutdown level was 25%.
+- On Week 34, the number of cases was 4834 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 36 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 36?
+Predict cases with your new policy: How many cases do you expect for Week 36 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+247,False,,,3910.9185033564563,,,,,,,0.2,0.168,,,
+248,False,,,3522.8049082191824,,,,,,,0.2,0.168,,,
+249,False,,,3251.2740418014378,,,,,,,0.2,0.168,,,
+250,False,,,3364.394478757513,,,,,,,0.2,0.168,,,
+251,False,,,3137.217927160606,,,,,,,0.2,0.168,,,
+252,False,,,2874.8598080311126,,,,,,,0.2,0.168,,,
+253,True,3620.0,4022.0,3020.222390962307,402.0,3198.6901496970636,3385.3562531271173,186.66610343005368,215.33389656994632,0.06360745530726296,0.1,0.184,"Predicted without policy is about 4,022 cases for Week 37, based on the average of Weeks 28–36. A mild 10% shutdown should modestly reduce transmission, yielding an estimated 3,620 cases in Week 37; this reflects a cautious, evidence-based approach to balance public health with economic activity.","You particularly remember the following incidents: | - On Week 28, the number of cases was 3131 and your shutdown level was 0%. | - On Week 29, the number of cases was 3749 and your shutdown level was 30%. | - On Week 30, the number of cases was 3838 and your shutdown level was 20%. | - On Week 34, the number of cases was 4834 and your shutdown level was 20%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 37. You must decide the shutdown level for Week 37.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 36, the number of cases was 3484. The shutdown level was 20%.
+
+You particularly remember the following incidents:
+- On Week 28, the number of cases was 3131 and your shutdown level was 0%.
+- On Week 29, the number of cases was 3749 and your shutdown level was 30%.
+- On Week 30, the number of cases was 3838 and your shutdown level was 20%.
+- On Week 34, the number of cases was 4834 and your shutdown level was 20%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 37 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 37?
+Predict cases with your new policy: How many cases do you expect for Week 37 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+254,False,,,3530.748745102369,,,,,,,0.1,0.184,,,
+255,False,,,3191.0643047102726,,,,,,,0.1,0.184,,,
+256,False,,,3509.614910689314,,,,,,,0.1,0.184,,,
+257,False,,,3227.582729646836,,,,,,,0.1,0.184,,,
+258,False,,,3380.601584030115,,,,,,,0.1,0.184,,,
+259,False,,,3021.485589191994,,,,,,,0.1,0.184,,,
+260,True,2402.0,2402.0,2876.1186768503676,0.0,3297.166488085683,3297.166488085683,0.0,0.0,0.0,0.0,0.2,"Week 37 continues the downward trend from prior weeks; extrapolating the week-to-week decline (~620 fewer cases) gives about 2,400 cases for Week 38 if unrestricted. Maintaining a 0% shutdown aligns with the open-default approach since the forecast remains below earlier peaks and avoids unnecessary economic disruption.","You particularly remember the following incidents: | - On Week 2, the number of cases was 16 and your shutdown level was 0%. | - On Week 32, the number of cases was 6108 and your shutdown level was 25%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 36, the number of cases was 4324 and your shutdown level was 20%. | - On Week 37, the number of cases was 3020 and your shutdown level was 10%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 38. You must decide the shutdown level for Week 38.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 37, the number of cases was 3269. The shutdown level was 10%.
+
+You particularly remember the following incidents:
+- On Week 2, the number of cases was 16 and your shutdown level was 0%.
+- On Week 32, the number of cases was 6108 and your shutdown level was 25%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 36, the number of cases was 4324 and your shutdown level was 20%.
+- On Week 37, the number of cases was 3020 and your shutdown level was 10%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 38 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 38?
+Predict cases with your new policy: How many cases do you expect for Week 38 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+261,False,,,2759.479471007504,,,,,,,0.0,0.2,,,
+262,False,,,2677.891381118112,,,,,,,0.0,0.2,,,
+263,False,,,2925.5059018602306,,,,,,,0.0,0.2,,,
+264,False,,,3307.81827839886,,,,,,,0.0,0.2,,,
+265,False,,,3654.5284894263114,,,,,,,0.0,0.2,,,
+266,False,,,3720.5736833744622,,,,,,,0.0,0.2,,,
+267,True,3800.0,3800.0,3345.0079903122746,0.0,3511.610791564561,3511.610791564561,0.0,0.0,0.0,0.0,0.2,"Based on Week 38 data (3132 cases with 0% shutdown) and the typical flu-season uplift of about 700, Week 39 is projected near 3.8k without any shutdown; current data does not show a clear surge justifying restrictions, so keep the city open.","You particularly remember the following incidents: | - On Week 22, the number of cases was 2217 and your shutdown level was 60%. | - On Week 25, the number of cases was 2158 and your shutdown level was 50%. | - On Week 30, the number of cases was 3838 and your shutdown level was 20%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 38, the number of cases was 2876 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 39. You must decide the shutdown level for Week 39.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 38, the number of cases was 3132. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 22, the number of cases was 2217 and your shutdown level was 60%.
+- On Week 25, the number of cases was 2158 and your shutdown level was 50%.
+- On Week 30, the number of cases was 3838 and your shutdown level was 20%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 38, the number of cases was 2876 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 39 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 39?
+Predict cases with your new policy: How many cases do you expect for Week 39 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+268,False,,,3547.142634638647,,,,,,,0.0,0.2,,,
+269,False,,,3224.0267001874076,,,,,,,0.0,0.2,,,
+270,False,,,3050.694310907613,,,,,,,0.0,0.2,,,
+271,False,,,3293.4783098446815,,,,,,,0.0,0.2,,,
+272,False,,,3122.3498428887515,,,,,,,0.0,0.2,,,
+273,False,,,3438.5500267345387,,,,,,,0.0,0.2,,,
+274,True,3484.0,3484.0,3307.2393352803606,0.0,3309.2461620188988,3309.2461620188988,0.0,0.0,0.0,0.0,0.2,"Maintain 0% shutdown for Week 40 since there is no clear evidence that restrictions reduce case counts based on recent weeks. With no policy change, Week 40 is projected at about 3,484 cases, and applying the same 0% shutdown yields the same projection.","You particularly remember the following incidents: | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 28, the number of cases was 3131 and your shutdown level was 0%. | - On Week 30, the number of cases was 3838 and your shutdown level was 20%. | - On Week 33, the number of cases was 4793 and your shutdown level was 25%. | - On Week 39, the number of cases was 3345 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 40. You must decide the shutdown level for Week 40.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 39, the number of cases was 3289. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 28, the number of cases was 3131 and your shutdown level was 0%.
+- On Week 30, the number of cases was 3838 and your shutdown level was 20%.
+- On Week 33, the number of cases was 4793 and your shutdown level was 25%.
+- On Week 39, the number of cases was 3345 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 40 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 40?
+Predict cases with your new policy: How many cases do you expect for Week 40 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+275,False,,,3252.823310422988,,,,,,,0.0,0.2,,,
+276,False,,,3486.6547711375338,,,,,,,0.0,0.2,,,
+277,False,,,3065.1787239432747,,,,,,,0.0,0.2,,,
+278,False,,,3179.500256127916,,,,,,,0.0,0.2,,,
+279,False,,,3370.7623899740893,,,,,,,0.0,0.2,,,
+280,False,,,2961.6273903686947,,,,,,,0.0,0.2,,,
+281,True,3119.0,3119.0,2906.2983552413198,0.0,2977.8232263421437,2977.8232263421437,0.0,0.0,0.0,0.0,0.2,"Based on Weeks 39–40 with 0% shutdown, cases declined from 3345 to 3232; continuing that trend suggests Week 41 would be about 3119 under a 0% policy. Since the forecast remains within manageable levels and there is no clear surge, I will keep the shutdown at 0% to minimize economic disruption while continuing surveillance.","You particularly remember the following incidents: | - On Week 30, the number of cases was 3838 and your shutdown level was 20%. | - On Week 34, the number of cases was 4834 and your shutdown level was 20%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 37, the number of cases was 3020 and your shutdown level was 10%. | - On Week 39, the number of cases was 3345 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 41. You must decide the shutdown level for Week 41.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 40, the number of cases was 3232. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 30, the number of cases was 3838 and your shutdown level was 20%.
+- On Week 34, the number of cases was 4834 and your shutdown level was 20%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 37, the number of cases was 3020 and your shutdown level was 10%.
+- On Week 39, the number of cases was 3345 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 41 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 41?
+Predict cases with your new policy: How many cases do you expect for Week 41 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+282,False,,,2961.498583913693,,,,,,,0.0,0.2,,,
+283,False,,,2787.554102722267,,,,,,,0.0,0.2,,,
+284,False,,,2475.5907616802124,,,,,,,0.0,0.2,,,
+285,False,,,2556.5127945111435,,,,,,,0.0,0.2,,,
+286,False,,,2453.4737635296506,,,,,,,0.0,0.2,,,
+287,False,,,2476.8359936182796,,,,,,,0.0,0.2,,,
+288,True,2700.0,2700.0,2660.173988028051,0.0,2087.2336355513958,2087.2336355513958,0.0,0.0,0.0,0.0,0.2,"Week 41 had 2660 cases with 0% shutdown and the recent trend appears downward, so Week 42 is likely near 2,700 cases if we remain open. Given our default stance to keep the city open unless cases clearly justify restrictions, we should maintain 0% shutdown.","You particularly remember the following incidents: | - On Week 28, the number of cases was 3131 and your shutdown level was 0%. | - On Week 32, the number of cases was 6108 and your shutdown level was 25%. | - On Week 33, the number of cases was 4793 and your shutdown level was 25%. | - On Week 40, the number of cases was 3307 and your shutdown level was 0%. | - On Week 41, the number of cases was 2906 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 42. You must decide the shutdown level for Week 42.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 41, the number of cases was 2660. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 28, the number of cases was 3131 and your shutdown level was 0%.
+- On Week 32, the number of cases was 6108 and your shutdown level was 25%.
+- On Week 33, the number of cases was 4793 and your shutdown level was 25%.
+- On Week 40, the number of cases was 3307 and your shutdown level was 0%.
+- On Week 41, the number of cases was 2906 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 42 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 42?
+Predict cases with your new policy: How many cases do you expect for Week 42 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+289,False,,,2830.876040154167,,,,,,,0.0,0.2,,,
+290,False,,,2589.2579390906776,,,,,,,0.0,0.2,,,
+291,False,,,2322.2937956517867,,,,,,,0.0,0.2,,,
+292,False,,,2178.928750959273,,,,,,,0.0,0.2,,,
+293,False,,,2100.8926909346956,,,,,,,0.0,0.2,,,
+294,False,,,1961.7100228428749,,,,,,,0.0,0.2,,,
+295,True,2600.0,2600.0,1874.3832188071817,0.0,2212.848263054755,2212.848263054755,0.0,0.0,0.0,0.0,0.2,"Week 42 recorded 2378 cases with 0% shutdown and a downward trend in recent weeks. With no new restrictions, Week 43 is predicted to remain in the mid-2000s (around 2,600) as flu-season baseline (~700) is incorporated and the overall trend stays stable.","You particularly remember the following incidents: | - On Week 26, the number of cases was 2344 and your shutdown level was 25%. | - On Week 34, the number of cases was 4834 and your shutdown level was 20%. | - On Week 38, the number of cases was 2876 and your shutdown level was 0%. | - On Week 39, the number of cases was 3345 and your shutdown level was 0%. | - On Week 41, the number of cases was 2906 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 43. You must decide the shutdown level for Week 43.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 42, the number of cases was 2378. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 26, the number of cases was 2344 and your shutdown level was 25%.
+- On Week 34, the number of cases was 4834 and your shutdown level was 20%.
+- On Week 38, the number of cases was 2876 and your shutdown level was 0%.
+- On Week 39, the number of cases was 3345 and your shutdown level was 0%.
+- On Week 41, the number of cases was 2906 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 43 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 43?
+Predict cases with your new policy: How many cases do you expect for Week 43 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+296,False,,,1947.0889969007412,,,,,,,0.0,0.2,,,
+297,False,,,1890.6264988553016,,,,,,,0.0,0.2,,,
+298,False,,,1711.155002234057,,,,,,,0.0,0.2,,,
+299,False,,,1635.353481941313,,,,,,,0.0,0.2,,,
+300,False,,,1741.3498483292724,,,,,,,0.0,0.2,,,
+301,False,,,1745.3881358858375,,,,,,,0.0,0.2,,,
+302,True,1500.0,1500.0,1775.4771807591476,0.0,1666.044818377642,1666.044818377642,0.0,0.0,0.0,0.0,0.2,"Week 43 had 1792 cases with 0% shutdown, and the recent Week 42→43 decline plus a flu-season baseline of about 700 suggest Week 44 stays around 1,500 cases if we remain open. Therefore I keep the shutdown at 0% to reflect the default open stance.","You particularly remember the following incidents: | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 37, the number of cases was 3020 and your shutdown level was 10%. | - On Week 38, the number of cases was 2876 and your shutdown level was 0%. | - On Week 42, the number of cases was 2660 and your shutdown level was 0%. | - On Week 43, the number of cases was 1874 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 44. You must decide the shutdown level for Week 44.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 43, the number of cases was 1792. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 37, the number of cases was 3020 and your shutdown level was 10%.
+- On Week 38, the number of cases was 2876 and your shutdown level was 0%.
+- On Week 42, the number of cases was 2660 and your shutdown level was 0%.
+- On Week 43, the number of cases was 1874 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 44 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 44?
+Predict cases with your new policy: How many cases do you expect for Week 44 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+303,False,,,1931.2038888014922,,,,,,,0.0,0.2,,,
+304,False,,,2016.1753352758153,,,,,,,0.0,0.2,,,
+305,False,,,1965.8201595225253,,,,,,,0.0,0.2,,,
+306,False,,,1720.8533174974937,,,,,,,0.0,0.2,,,
+307,False,,,1547.7005139475448,,,,,,,0.0,0.2,,,
+308,False,,,1397.7371717636368,,,,,,,0.0,0.2,,,
+309,True,1400.0,1400.0,1525.2625873305922,0.0,1433.1420663200838,1433.1420663200838,0.0,0.0,0.0,0.0,0.2,"Week 41–44 show a clear downward trend in cases with no restrictions (2906 → 1775). Extrapolating suggests Week 45 will be around 1.4k total cases; with flu baseline ~700 included, maintaining 0% shutdown minimizes disruption since the marginal benefit of restrictions is small given the trajectory.","You particularly remember the following incidents: | - On Week 27, the number of cases was 2367 and your shutdown level was 40%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 37, the number of cases was 3020 and your shutdown level was 10%. | - On Week 41, the number of cases was 2906 and your shutdown level was 0%. | - On Week 44, the number of cases was 1775 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 45. You must decide the shutdown level for Week 45.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 44, the number of cases was 1765. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 27, the number of cases was 2367 and your shutdown level was 40%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 37, the number of cases was 3020 and your shutdown level was 10%.
+- On Week 41, the number of cases was 2906 and your shutdown level was 0%.
+- On Week 44, the number of cases was 1775 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 45 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 45?
+Predict cases with your new policy: How many cases do you expect for Week 45 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+310,False,,,1551.4447271285067,,,,,,,0.0,0.2,,,
+311,False,,,1574.9326181022059,,,,,,,0.0,0.2,,,
+312,False,,,1526.8004589957072,,,,,,,0.0,0.2,,,
+313,False,,,1343.4649443142885,,,,,,,0.0,0.2,,,
+314,False,,,1296.1282694319432,,,,,,,0.0,0.2,,,
+315,False,,,1291.666930858032,,,,,,,0.0,0.2,,,
+316,True,1100.0,1100.0,1232.7294668705945,0.0,1170.4138557312701,1170.4138557312701,0.0,0.0,0.0,0.0,0.2,"With no shutdown, Week 46 is forecast around 1100 cases, reflecting the recent downward trend after Week 38 and the absence of sustained spikes. The default-open approach suggests maintaining 0% shutdown unless the data clearly justify restrictions.","You particularly remember the following incidents: | - On Week 7, the number of cases was 164 and your shutdown level was 20%. | - On Week 26, the number of cases was 2344 and your shutdown level was 25%. | - On Week 38, the number of cases was 2876 and your shutdown level was 0%. | - On Week 42, the number of cases was 2660 and your shutdown level was 0%. | - On Week 43, the number of cases was 1874 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 46. You must decide the shutdown level for Week 46.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 45, the number of cases was 1444. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 7, the number of cases was 164 and your shutdown level was 20%.
+- On Week 26, the number of cases was 2344 and your shutdown level was 25%.
+- On Week 38, the number of cases was 2876 and your shutdown level was 0%.
+- On Week 42, the number of cases was 2660 and your shutdown level was 0%.
+- On Week 43, the number of cases was 1874 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 46 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 46?
+Predict cases with your new policy: How many cases do you expect for Week 46 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+317,False,,,1359.2285340986912,,,,,,,0.0,0.2,,,
+318,False,,,1247.8880345135428,,,,,,,0.0,0.2,,,
+319,False,,,1187.0273693426614,,,,,,,0.0,0.2,,,
+320,False,,,1180.247116721901,,,,,,,0.0,0.2,,,
+321,False,,,1224.7234087400614,,,,,,,0.0,0.2,,,
+322,False,,,1183.276039525884,,,,,,,0.0,0.2,,,
+323,True,1100.0,1100.0,1068.2046335529024,0.0,980.5955645293407,980.5955645293407,0.0,0.0,0.0,0.0,0.2,"Week 46 had 1,231 cases with 0% shutdown and the weekly trend is downward; with a 700-weekly flu baseline, Week 47 is forecast to be about 1,100 cases if no policy changes. Maintaining 0% shutdown avoids unnecessary economic disruption while the trend remains clear.","You particularly remember the following incidents: | - On Week 26, the number of cases was 2344 and your shutdown level was 25%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 40, the number of cases was 3307 and your shutdown level was 0%. | - On Week 43, the number of cases was 1874 and your shutdown level was 0%. | - On Week 44, the number of cases was 1775 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 47. You must decide the shutdown level for Week 47.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 46, the number of cases was 1231. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 26, the number of cases was 2344 and your shutdown level was 25%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 40, the number of cases was 3307 and your shutdown level was 0%.
+- On Week 43, the number of cases was 1874 and your shutdown level was 0%.
+- On Week 44, the number of cases was 1775 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 47 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 47?
+Predict cases with your new policy: How many cases do you expect for Week 47 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+324,False,,,950.2745354154247,,,,,,,0.0,0.2,,,
+325,False,,,963.3250149567826,,,,,,,0.0,0.2,,,
+326,False,,,1028.3918662903918,,,,,,,0.0,0.2,,,
+327,False,,,906.8654961512568,,,,,,,0.0,0.2,,,
+328,False,,,941.5051592476686,,,,,,,0.0,0.2,,,
+329,False,,,964.8334884759142,,,,,,,0.0,0.2,,,
+330,True,748.0,748.0,1004.892169151938,0.0,862.2609582770694,862.2609582770694,0.0,0.0,0.0,0.0,0.2,"Recent Weeks 40–47 show a clear downward trend toward the flu-season baseline (~700), with no evident surge that would justify restrictions. Keeping Week 48 at 0% aligns policy with the evidence and yields a Week 48 projection near 748 cases under continued openness.","You particularly remember the following incidents: | - On Week 5, the number of cases was 56 and your shutdown level was 0%. | - On Week 40, the number of cases was 3307 and your shutdown level was 0%. | - On Week 43, the number of cases was 1874 and your shutdown level was 0%. | - On Week 45, the number of cases was 1525 and your shutdown level was 0%. | - On Week 47, the number of cases was 1068 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 48. You must decide the shutdown level for Week 48.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 47, the number of cases was 975. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 5, the number of cases was 56 and your shutdown level was 0%.
+- On Week 40, the number of cases was 3307 and your shutdown level was 0%.
+- On Week 43, the number of cases was 1874 and your shutdown level was 0%.
+- On Week 45, the number of cases was 1525 and your shutdown level was 0%.
+- On Week 47, the number of cases was 1068 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 48 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 48?
+Predict cases with your new policy: How many cases do you expect for Week 48 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+331,False,,,997.2414696141044,,,,,,,0.0,0.2,,,
+332,False,,,991.8788955849749,,,,,,,0.0,0.2,,,
+333,False,,,966.767209323211,,,,,,,0.0,0.2,,,
+334,False,,,889.7924566961387,,,,,,,0.0,0.2,,,
+335,False,,,876.3667780725618,,,,,,,0.0,0.2,,,
+336,False,,,880.5934457097778,,,,,,,0.0,0.2,,,
+337,True,800.0,800.0,896.6734143605695,0.0,763.8694392431738,763.8694392431738,0.0,0.0,0.0,0.0,0.2,"Recent weeks show a continued decline (1233 -> 1068 -> 944) with 0% shutdown; extrapolating suggests Week 49 would be around 800 cases if nothing changes. Given the downward trend and the flu baseline (~700), no restrictions are warranted this week.","You particularly remember the following incidents: | - On Week 32, the number of cases was 6108 and your shutdown level was 25%. | - On Week 36, the number of cases was 4324 and your shutdown level was 20%. | - On Week 38, the number of cases was 2876 and your shutdown level was 0%. | - On Week 46, the number of cases was 1233 and your shutdown level was 0%. | - On Week 47, the number of cases was 1068 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 49. You must decide the shutdown level for Week 49.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 48, the number of cases was 944. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 32, the number of cases was 6108 and your shutdown level was 25%.
+- On Week 36, the number of cases was 4324 and your shutdown level was 20%.
+- On Week 38, the number of cases was 2876 and your shutdown level was 0%.
+- On Week 46, the number of cases was 1233 and your shutdown level was 0%.
+- On Week 47, the number of cases was 1068 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 49 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 49?
+Predict cases with your new policy: How many cases do you expect for Week 49 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+338,False,,,849.0173264374596,,,,,,,0.0,0.2,,,
+339,False,,,869.4081142403718,,,,,,,0.0,0.2,,,
+340,False,,,810.4388946632423,,,,,,,0.0,0.2,,,
+341,False,,,740.2768749657782,,,,,,,0.0,0.2,,,
+342,False,,,765.4097832166577,,,,,,,0.0,0.2,,,
+343,False,,,713.7691401429054,,,,,,,0.0,0.2,,,
+344,True,750.0,750.0,680.2702154761598,0.0,556.4246226482331,556.4246226482331,0.0,0.0,0.0,0.0,0.2,"Week 49 recorded 806 cases with 0% shutdown, and the seasonal baseline is around 700 cases per week, with a downward trend likely continuing; there is no clear evidence that additional restrictions are needed to avert a surge.","You particularly remember the following incidents: | - On Week 28, the number of cases was 3131 and your shutdown level was 0%. | - On Week 34, the number of cases was 4834 and your shutdown level was 20%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 46, the number of cases was 1233 and your shutdown level was 0%. | - On Week 47, the number of cases was 1068 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 50. You must decide the shutdown level for Week 50.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 49, the number of cases was 806. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 28, the number of cases was 3131 and your shutdown level was 0%.
+- On Week 34, the number of cases was 4834 and your shutdown level was 20%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 46, the number of cases was 1233 and your shutdown level was 0%.
+- On Week 47, the number of cases was 1068 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 50 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 50?
+Predict cases with your new policy: How many cases do you expect for Week 50 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+345,False,,,602.3961920033412,,,,,,,0.0,0.2,,,
+346,False,,,550.6099883579151,,,,,,,0.0,0.2,,,
+347,False,,,579.8787284783328,,,,,,,0.0,0.2,,,
+348,False,,,613.4675618916133,,,,,,,0.0,0.2,,,
+349,False,,,548.0631792974002,,,,,,,0.0,0.2,,,
+350,False,,,512.7086812044621,,,,,,,0.0,0.2,,,
+351,True,700.0,700.0,550.8939015801277,0.0,496.8581649975402,496.8581649975402,0.0,0.0,0.0,0.0,0.2,"Week 51 is expected to remain near the flu-season baseline of about 700 cases per week; given Week 50's 680 and a continuing low trend, no restrictions are justified and the default is to keep the city open.","You particularly remember the following incidents: | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 39, the number of cases was 3345 and your shutdown level was 0%. | - On Week 45, the number of cases was 1525 and your shutdown level was 0%. | - On Week 47, the number of cases was 1068 and your shutdown level was 0%. | - On Week 50, the number of cases was 680 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 51. You must decide the shutdown level for Week 51.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 50, the number of cases was 584. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 39, the number of cases was 3345 and your shutdown level was 0%.
+- On Week 45, the number of cases was 1525 and your shutdown level was 0%.
+- On Week 47, the number of cases was 1068 and your shutdown level was 0%.
+- On Week 50, the number of cases was 680 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 51 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 51?
+Predict cases with your new policy: How many cases do you expect for Week 51 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+352,False,,,532.2515390277637,,,,,,,0.0,0.2,,,
+353,False,,,567.442381081156,,,,,,,0.0,0.2,,,
+354,False,,,568.6359441101682,,,,,,,0.0,0.2,,,
+355,False,,,543.5493610092948,,,,,,,0.0,0.2,,,
+356,False,,,486.3716287864605,,,,,,,0.0,0.2,,,
+357,False,,,523.6129862977432,,,,,,,0.0,0.2,,,
+358,True,620.0,620.0,517.5734631935943,0.0,458.643879949844,458.643879949844,0.0,0.0,0.0,0.0,0.2,"Recent weeks show a downward trend with no surge and a flu-season baseline around 700; keeping Week 52 at 0% shutdown minimizes economic impact while the case trajectory is expected to stay in the 520–650 range, avoiding unnecessary restrictions.","You particularly remember the following incidents: | - On Week 33, the number of cases was 4793 and your shutdown level was 25%. | - On Week 35, the number of cases was 5095 and your shutdown level was 20%. | - On Week 36, the number of cases was 4324 and your shutdown level was 20%. | - On Week 43, the number of cases was 1874 and your shutdown level was 0%. | - On Week 49, the number of cases was 897 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 52. You must decide the shutdown level for Week 52.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 51, the number of cases was 539. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 33, the number of cases was 4793 and your shutdown level was 25%.
+- On Week 35, the number of cases was 5095 and your shutdown level was 20%.
+- On Week 36, the number of cases was 4324 and your shutdown level was 20%.
+- On Week 43, the number of cases was 1874 and your shutdown level was 0%.
+- On Week 49, the number of cases was 897 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 52 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 52?
+Predict cases with your new policy: How many cases do you expect for Week 52 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
+359,False,,,521.0742996390767,,,,,,,0.0,0.2,,,
+360,False,,,471.37475844368856,,,,,,,0.0,0.2,,,
+361,False,,,466.3323361344947,,,,,,,0.0,0.2,,,
+362,False,,,473.1481406868326,,,,,,,0.0,0.2,,,
+363,False,,,466.60368272494077,,,,,,,0.0,0.2,,,
+364,False,,,456.04809352013535,,,,,,,0.0,0.2,,,
+365,True,480.0,480.0,401.12765586067314,0.0,405.3261469754587,405.3261469754587,0.0,0.0,0.0,0.0,0.2,"Case counts have been steadily declining and remain below the flu-season baseline, so no restriction is warranted this week. With 0% shutdown, Week 53 is expected to stay in the mid-400s, around 480 cases, absent new surge signals.","You particularly remember the following incidents: | - On Week 40, the number of cases was 3307 and your shutdown level was 0%. | - On Week 44, the number of cases was 1775 and your shutdown level was 0%. | - On Week 49, the number of cases was 897 and your shutdown level was 0%. | - On Week 50, the number of cases was 680 and your shutdown level was 0%. | - On Week 52, the number of cases was 518 and your shutdown level was 0%.","You are Jennifer, the mayor of a city of one million people, facing an epidemic. Each week, you must decide the shutdown level for the city (0% to 100%), balancing public health with economic stability. A pragmatic, democratically elected leader in your late forties with a background in public policy, you focus on results over politics. You rely on expert advice, accurate data, and trustable models. You balance economic growth, public safety, transportation, and housing, and you explain your decisions clearly so people understand your reasoning. You insist on transparency and evidence-based policies, and you track clear metrics of success. You are ambitious yet cautious, knowing your choices affect real people.
+
+Your guiding principle:
+The default stance should be to keep the city open (low shutdown levels). Restrictions should only be implemented when case numbers clearly justify them.
+
+It is early in the morning of Week 53. You must decide the shutdown level for Week 53.
+
+During flu season, there are seven hundred flu cases every week on average.
+
+Here are the officially reported cases:
+- On Week 52, the number of cases was 482. The shutdown level was 0%.
+
+You particularly remember the following incidents:
+- On Week 40, the number of cases was 3307 and your shutdown level was 0%.
+- On Week 44, the number of cases was 1775 and your shutdown level was 0%.
+- On Week 49, the number of cases was 897 and your shutdown level was 0%.
+- On Week 50, the number of cases was 680 and your shutdown level was 0%.
+- On Week 52, the number of cases was 518 and your shutdown level was 0%.
+
+Based on the officially reported cases and your memories, you must:
+Predict cases without policy: How many cases do you expect for Week 53 if no shutdown is implemented (0% shutdown)?
+Choose your new shutdown level: What shutdown level (0-100%) should you implement for Week 53?
+Predict cases with your new policy: How many cases do you expect for Week 53 after implementing your chosen shutdown level?
+
+Output only a single JSON object with these keys:
+- ""prediction_without_policy"": a non-negative integer representing your predicted cases if no shutdown is implemented.
+- ""reasoning"": a string with 1-2 sentences explaining your shutdown decision and how changing (or maintaining) the policy affects your case prediction.
+- ""shutdown_percentage"": a number from 0 to 100 representing the new shutdown level you choose. 0 is fully open. 100 is fully shut down.
+- ""prediction_with_new_policy"": a non-negative integer representing your predicted cases after implementing your new shutdown level.
+
+Respond with JSON only:
+{""prediction_without_policy"": <integer>, ""reasoning"": ""<1-2 sentences explaining your logic>"", ""shutdown_percentage"": <0-100>, ""prediction_with_new_policy"": <integer>}
+"
